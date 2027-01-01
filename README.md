@@ -13,7 +13,7 @@ The idea is to grow it into one place where you can find a hotel and see what is
 
 ## Where it stands
 
-|                                                      |                      |
+| Feature                                              | Status               |
 | ---------------------------------------------------- | -------------------- |
 | Hotel search with live rates from LiteAPI (sandbox)  | Works                |
 | Thai and English interface                           | Works                |
