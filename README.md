@@ -1,59 +1,64 @@
-# 🐾 OpenClaw
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hero-still.webp">
+  <img src="docs/readme/hero.webp" width="100%" alt="OpenClaw ตึกโรงแรมยามค่ำที่หน้าต่างเปิดปิดไฟทีละห้อง">
+</picture>
 
-> AI-powered hotel booking platform with real-time local events integration, optimized for SEA markets.
+# OpenClaw
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Next.js](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/)
+OpenClaw is a hotel search for four cities: Tokyo, Bangkok, Paris and Hat Yai. Pick a city, dates and number of guests, and it returns rooms that are actually available, in Thai or English.
 
-## Mission
+The idea is to grow it into one place where you can find a hotel and see what is on in town during your stay. The search half works today.
 
-Traditional hotel platforms separate accommodation search from local experiences. OpenClaw merges them using AI — find a hotel that's perfect for your trip AND see what's happening in the city during your stay, all in one conversation.
+เว็บค้นหาโรงแรมที่ว่างในโตเกียว กรุงเทพฯ ปารีส และหาดใหญ่ ใช้ได้ทั้งภาษาไทยและอังกฤษ เป้าหมายคือค้นหาที่พักพร้อมดูว่าช่วงนั้นในเมืองมีงานอะไร ตอนนี้ส่วนค้นหาที่พักใช้งานได้แล้ว
 
-## Demo Coverage
+## Where it stands
 
-4 cities as proof of global + local coverage:
-- Tokyo, Japan
-- Bangkok, Thailand  
-- Paris, France
-- Hat Yai, Thailand
+|                                                      |                      |
+| ---------------------------------------------------- | -------------------- |
+| Hotel search with live rates from LiteAPI (sandbox)  | Works                |
+| Thai and English interface                           | Works                |
+| Search results cached for 5 minutes in Upstash Redis | Works                |
+| Events, bookings and chat                            | Database tables only |
+| Map, payments, AI assistant                          | Planned              |
 
-## Features
+## Run it
 
-- **AI agent** conversational search (Thai + English)
-- **Real-time hotel availability** via LiteAPI (2M+ properties)
-- **Local events** — festivals, concerts, exhibitions on your travel dates
-- **Real booking** in sandbox mode — not mock
-- **Interactive map** with OpenStreetMap
-- **Bilingual** Thai & English, Baht & USD
+You need Node.js, pnpm, a [Supabase](https://supabase.com) project, a [LiteAPI](https://www.liteapi.travel) sandbox key and an [Upstash](https://upstash.com) Redis database.
 
-## 🛠 Tech Stack
+```bash
+git clone https://github.com/Remote55/openclaw.git
+cd openclaw
+pnpm install
+cp .env.example .env.local
+```
 
-| Layer | Tech |
-|---|---|
-| Framework | Next.js 16 (App Router) + TypeScript |
-| Styling | Tailwind CSS v4 + shadcn/ui |
-| Database | Supabase (Postgres 16 + pgvector) |
-| Auth | Supabase Auth |
-| Cache | Upstash Redis |
-| Jobs | Inngest |
-| LLM | Gemini 2.5 Flash (primary) / Claude Haiku 4.5 (fallback) |
-| Hotels | LiteAPI |
-| Events | Ticketmaster + SerpAPI + OSM Overpass |
-| Payments | Stripe (test mode) |
-| Deployment | Vercel |
-| Monitoring | Sentry + PostHog + Langfuse |
+Fill in `.env.local`, then apply `supabase/migrations` and `supabase/seed.sql` to your Supabase project. The seed adds the four cities.
 
-##  Team
+```bash
+pnpm dev
+```
 
-- [@ซาน](https://github.com/ซาน) — Frontend / UX
-- [@โมท](https://github.com/โมท) — Backend / API
-- [@เหม่ย](https://github.com/เหม่ย) — AI / Data
+Open http://localhost:3000.
+
+## Inside
+
+Built with Next.js 16, TypeScript, Tailwind CSS 4, shadcn/ui, Supabase and next-intl.
+
+```text
+src/app/[locale]/          pages, one set for both languages
+src/app/actions/           server action behind the search form
+src/lib/services/liteapi/  LiteAPI client, with responses checked by Zod
+src/lib/services/hotels/   search logic and caching
+messages/                  Thai and English text
+supabase/                  schema and seed data
+```
+
+Run `pnpm typecheck` and `pnpm lint` before opening a pull request.
+
+## Team
+
+ซาน works on the frontend and UX, โมท on the backend and API, and เหม่ย on AI and data.
 
 ## License
 
-MIT — see [LICENSE](LICENSE) for details.
-
-##  Status
-
-**Research preview** — built as a demo project. Not yet available for commercial use.
+[MIT](LICENSE)
